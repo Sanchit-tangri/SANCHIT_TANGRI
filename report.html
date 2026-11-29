@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridgeline Weather Network — Spring Health Brief</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8.5mm 11mm;
+    }
+
+    :root {
+      --ink: #1b2430;
+      --muted: #526071;
+      --paper: #fcfbf8;
+      --card: #ffffff;
+      --rule: #dde2e7;
+      --navy: #16324f;
+      --green-bg: #e7f4ec;
+      --green-fg: #1b6b3a;
+      --amber-bg: #fef5e2;
+      --amber-fg: #8c5300;
+      --red-bg: #fdeaea;
+      --red-fg: #9f2222;
+      --blue-bg: #e8f1fb;
+      --blue-fg: #1d4e89;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: #eceae4;
+      font-size: 8.6pt;
+      line-height: 1.3;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 8mm auto;
+      background: var(--paper);
+      padding: 8.5mm 11mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    @media print {
+      body {
+        background: none;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        background: #ffffff;
+      }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+
+    .kicker {
+      font-size: 7.2pt;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue-fg);
+      margin-bottom: 1px;
+    }
+
+    h1 {
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .meta-right {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    /* Top Executive Decisions */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .decision-box {
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--navy);
+      background: var(--card);
+      border-radius: 4px;
+      padding: 6px 9px;
+    }
+
+    .decision-box.dispatch {
+      border-left-color: #b42318;
+      background: #fffafa;
+    }
+
+    .decision-label {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .decision-box.dispatch .decision-label {
+      color: #9f2222;
+    }
+
+    .decision-box p {
+      font-size: 8.3pt;
+      color: var(--ink);
+    }
+
+    .section-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 7px 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      font-size: 7.4pt;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 3px;
+      vertical-align: -1px;
+    }
+
+    .c-ok { background: #2e8540; }
+    .c-fix { background: #d9822b; }
+    .c-bad { background: #c9372c; }
+
+    /* Fleet Health Matrix */
+    .matrix-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.9pt;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 7.0pt;
+      text-transform: uppercase;
+      padding: 2px 3px 4px;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+
+    .matrix-table th.wk, .matrix-table td.wk {
+      text-align: center;
+      width: 10.2%;
+    }
+
+    .matrix-table th.num, .matrix-table td.num {
+      text-align: right;
+      width: 10%;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-table td {
+      padding: 3px 3px;
+      border-bottom: 1px solid #f0f2f4;
+      vertical-align: middle;
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      width: 100%;
+      padding: 2px 2px;
+      border-radius: 3px;
+      font-size: 7.0pt;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .p-ok { background: var(--green-bg); color: var(--green-fg); }
+    .p-fix { background: var(--amber-bg); color: var(--amber-fg); }
+    .p-bad { background: var(--red-bg); color: var(--red-fg); }
+
+    .badge {
+      display: inline-block;
+      padding: 1.5px 5px;
+      border-radius: 10px;
+      font-size: 7.0pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-ok { background: var(--green-bg); color: var(--green-fg); }
+    .b-fix { background: var(--amber-bg); color: var(--amber-fg); }
+    .b-warn { background: var(--red-bg); color: var(--red-fg); }
+
+    /* Station Notes Table */
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      font-size: 7.8pt;
+      margin-bottom: 8px;
+    }
+
+    .detail-table th {
+      background: #f3f5f8;
+      color: var(--navy);
+      font-size: 7.0pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .detail-table td {
+      padding: 3.4px 6px;
+      border-bottom: 1px solid #eef1f4;
+      vertical-align: top;
+    }
+
+    .detail-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bottom Action Checklist */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 8px;
+    }
+
+    .checklist-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 6px 9px;
+      break-inside: avoid;
+    }
+
+    .checklist-card h3 {
+      font-size: 8.3pt;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .checklist-card ul {
+      padding-left: 15px;
+      font-size: 7.8pt;
+    }
+
+    .checklist-card li {
+      margin-bottom: 3px;
+    }
+
+    .remote-card {
+      background: var(--blue-bg);
+      border: 1px solid #c9ddf4;
+      border-radius: 4px;
+      padding: 6px 9px;
+      font-size: 7.7pt;
+      color: #16375c;
+      break-inside: avoid;
+    }
+
+    .remote-card h3 {
+      font-size: 8.2pt;
+      margin-bottom: 3px;
+      color: var(--navy);
+    }
+
+    .remote-card p {
+      margin-bottom: 3px;
+    }
+
+    footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.0pt;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="kicker">Ridgeline Schools Weather Network</div>
+        <h1>Spring Telemetry Health &amp; Maintenance Brief</h1>
+      </div>
+      <div class="meta-right">
+        <div><strong>Period:</strong> 1 Mar – 11 Apr 2025 (W1–W6, 6 weeks)</div>
+        <div><strong>Prepared for:</strong> Network Coordinator &bull; Monday Dispatch</div>
+      </div>
+    </header>
+
+    <!-- Core Two Decisions -->
+    <section class="exec-grid">
+      <div class="decision-box">
+        <div class="decision-label">01 &bull; Spring Climate Summary Readiness</div>
+        <p>
+          <strong>Use 7 of 8 stations in full and 1 with seasonal exclusions:</strong>
+          <strong>S01</strong> is 100% clean as-is (its freezing cold and high winds are real ridge weather).
+          <strong>S02, S06, and S07</strong> reach 100% usability once three straightforward software fixes are applied, while
+          <strong>S03, S05, and S08</strong> are 96.5–98.9% usable after trimming short dead-sensor or cellular-outage windows.
+          <strong>Exclude S04’s late-March/April rain and daytime temperatures from 30 Mar onward</strong>—they are physically biased.
+        </p>
+      </div>
+      <div class="decision-box dispatch">
+        <div class="decision-label">02 &bull; Technician Dispatch Next Week</div>
+        <p>
+          <strong>Send the volunteer technician to S04 (Foothills Community Garden).</strong>
+          S04 is the only station with an active, ongoing fault that software cannot fix: since the post/fence repaint, its temperature shield overheats by +3°C to +10°C in bright sun, and its rain funnel just suffered a bird-nest clog.
+        </p>
+      </div>
+    </section>
+
+    <!-- Fleet Health Matrix -->
+    <div class="section-title">
+      <span>Six-Week Fleet Health Matrix (W1–W6)</span>
+      <span class="legend">
+        <span><span class="dot c-ok"></span>Clean</span>
+        <span><span class="dot c-fix"></span>Usable (software fix)</span>
+        <span><span class="dot c-bad"></span>Partial exclusion</span>
+      </span>
+    </div>
+
+    <div class="matrix-card">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 21%;">Station</th>
+            <th class="wk">W1<br><span style="font-weight:400">Mar 1–7</span></th>
+            <th class="wk">W2<br><span style="font-weight:400">Mar 8–14</span></th>
+            <th class="wk">W3<br><span style="font-weight:400">Mar 15–21</span></th>
+            <th class="wk">W4<br><span style="font-weight:400">Mar 22–28</span></th>
+            <th class="wk">W5<br><span style="font-weight:400">Mar 29–Apr 4</span></th>
+            <th class="wk">W6<br><span style="font-weight:400">Apr 5–11</span></th>
+            <th class="num">Raw Clean</th>
+            <th class="num">Usable*</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S01</strong> Saddle Ridge Hut</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="num">100.0%</td>
+            <td class="num"><strong>100.0%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S02</strong> North Mesa School</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-fix">P +6.7</span></td>
+            <td class="wk"><span class="pill p-fix">P +6.7</span></td>
+            <td class="wk"><span class="pill p-fix">P +6.7</span></td>
+            <td class="wk"><span class="pill p-fix">P +6.7</span></td>
+            <td class="num">92.8%</td>
+            <td class="num"><strong>100.0%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S03</strong> Valley Library</td>
+            <td class="wk"><span class="pill p-bad">1 spike</span></td>
+            <td class="wk"><span class="pill p-bad">1 spike</span></td>
+            <td class="wk"><span class="pill p-bad">T stuck</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-bad">1 spike</span></td>
+            <td class="wk"><span class="pill p-bad">1 spike</span></td>
+            <td class="num">98.9%</td>
+            <td class="num"><strong>98.9%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S04</strong> Foothills Garden</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-bad">Rain / T</span></td>
+            <td class="wk"><span class="pill p-bad">T solar</span></td>
+            <td class="num">94.0%</td>
+            <td class="num"><strong>94.0%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S05</strong> Eastside Rec</td>
+            <td class="wk"><span class="pill p-bad">RH wet</span></td>
+            <td class="wk"><span class="pill p-bad">RH 105%</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="num">98.8%</td>
+            <td class="num"><strong>98.8%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S06</strong> South Hills Fire</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-fix">Clock -6h</span></td>
+            <td class="wk"><span class="pill p-fix">Clock -6h</span></td>
+            <td class="wk"><span class="pill p-fix">Clock -6h</span></td>
+            <td class="num">56.4%</td>
+            <td class="num"><strong>100.0%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S07</strong> Riverbend Farm</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-fix">Wind /3.4</span></td>
+            <td class="wk"><span class="pill p-fix">Wind /3.4</span></td>
+            <td class="wk"><span class="pill p-fix">Wind /3.4</span></td>
+            <td class="num">94.4%</td>
+            <td class="num"><strong>100.0%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>S08</strong> Plains Grange</td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-bad">SIM gap</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-ok">Clean</span></td>
+            <td class="wk"><span class="pill p-fix">Dup day</span></td>
+            <td class="num">96.5%</td>
+            <td class="num"><strong>96.5%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Station-by-Station Plain-English Summary -->
+    <div class="section-title"><span>What Happened at Each Station &amp; Summary Action</span></div>
+    <table class="detail-table">
+      <thead>
+        <tr>
+          <th style="width: 17%;">Station</th>
+          <th style="width: 14%;">Summary Status</th>
+          <th style="width: 40%;">Plain-English Finding</th>
+          <th style="width: 29%;">How Handled for Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S01</strong> Saddle Ridge</td>
+          <td><span class="badge b-ok">Use As-Is</span></td>
+          <td>No faults. Cold snap (-18.7°C) &amp; ridge gusts (60 km/h) match regional storms at 2,913 m elevation.</td>
+          <td>Keep 100% of records untouched.</td>
+        </tr>
+        <tr>
+          <td><strong>S02</strong> North Mesa</td>
+          <td><span class="badge b-fix">Fix in Software</span></td>
+          <td>Spare barometer installed 21 Mar reads +6.7 hPa too high; original board was actually accurate.</td>
+          <td>Subtract 6.69 hPa from 21 Mar 17:20 onward.</td>
+        </tr>
+        <tr>
+          <td><strong>S03</strong> Valley Library</td>
+          <td><span class="badge b-fix">Trim 3.3 Days</span></td>
+          <td>Temperature froze at 6.5°C for 80 h (18–21 Mar) plus 4 brief -40°C / +85°C wiring glitches.</td>
+          <td>Drop frozen window &amp; 4 spikes; rest valid.</td>
+        </tr>
+        <tr>
+          <td><strong>S04</strong> Foothills Garden</td>
+          <td><span class="badge b-warn">Exclude Part &amp; Visit</span></td>
+          <td>Bird nest blocked rain (29 Mar–2 Apr) then flushed 33.4 mm; temp shield overheats +3–10°C in sun.</td>
+          <td>Drop rain (29 Mar–2 Apr) &amp; temp (30 Mar–11 Apr).</td>
+        </tr>
+        <tr>
+          <td><strong>S05</strong> Eastside Rec</td>
+          <td><span class="badge b-fix">Trim 3.5 Days</span></td>
+          <td>Humidity soaked to 105% (7–11 Mar) then dried out; station sheet had a latitude typo (39.57 vs 39.75).</td>
+          <td>Drop soaked RH window; use GPS coords.</td>
+        </tr>
+        <tr>
+          <td><strong>S06</strong> South Hills Fire</td>
+          <td><span class="badge b-fix">Fix in Software</span></td>
+          <td>After 24 Mar battery swap, logger rebooted in local Mountain Time (6 h behind UTC).</td>
+          <td>Shift timestamps +6 h from 24 Mar 16:10 UTC.</td>
+        </tr>
+        <tr>
+          <td><strong>S07</strong> Riverbend Farm</td>
+          <td><span class="badge b-fix">Fix in Software</span></td>
+          <td>Replacement wind sensor (26 Mar) uses a different pulse scale and reads ~3.4x too low.</td>
+          <td>Multiply wind by 3.43x from 26 Mar 15:40.</td>
+        </tr>
+        <tr>
+          <td><strong>S08</strong> Plains Grange</td>
+          <td><span class="badge b-fix">Drop Gap &amp; Dup</span></td>
+          <td>36 h missing (16–18 Mar) when SIM plan lapsed; 5 Apr was exported twice at end of file.</td>
+          <td>Deduplicate 5 Apr; leave gap un-imputed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Technician Checklist + Quick Remote Notes -->
+    <section class="bottom-grid">
+      <div class="checklist-card">
+        <h3>Field Checklist for Volunteer Technician — S04 (Foothills Community Garden)</h3>
+        <ul>
+          <li><strong>Check radiation shield first (20 min):</strong> Inspect louvers for white paint drips, wasp nests, or glare from the repainted post/fence; clean or replace the shield plates and compare against a shaded handheld thermometer.</li>
+          <li><strong>Protect &amp; test rain funnel (20 min):</strong> Fit a stainless mesh bird/leaf screen over the funnel, then pour a measured 10 mm cup of water slowly to confirm all 50 tips register cleanly.</li>
+          <li><strong>Check wiring &amp; battery (20 min):</strong> Inspect temperature probe cable seating and solar charging voltage before leaving.</li>
+        </ul>
+      </div>
+      <div class="remote-card">
+        <h3>Quick Fixes (No Site Visit Needed)</h3>
+        <p><strong>S06 (Fire Station):</strong> Ask a volunteer on-site to set the logger display clock back to <strong>UTC</strong> (+6 hours) so future data aligns automatically.</p>
+        <p><strong>S05 (Eastside Rec):</strong> Update the master station sheet latitude from <code>39.5700</code> to <code>39.7540</code>.</p>
+        <p><strong>S08 (Plains Grange):</strong> Put SIM top-up on auto-renew.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>*Usable % reflects valid 10-min sensor readings across all 7 channels (6,048 intervals/station) after deterministic software corrections.</span>
+      <span>Generated from <code>check_network.py</code> &amp; <code>flags.csv</code></span>
+    </footer>
+  </div>
+</body>
+</html>
