@@ -11,7 +11,7 @@ Deterministic, physics-informed validation checker and coordinator health report
 
 - [`check_network.py`](check_network.py) — Standalone CLI checker that reads any data pack directory matching the schema and writes `flags.csv` to the current working directory.
 - [`flags.csv`](flags.csv) — Validation flags generated from `ridgeline_data_pack` (26 merged windows across `exclude`, `correct`, and `keep`).
-- [`report.html`](report.html) — Single-page A4-printable coordinator brief summarizing climate-summary readiness, fleet health matrix (W1–W6), and the Monday technician dispatch checklist.
+- [`report.pdf`](report.pdf) / [`report.html`](report.html) — Single-page A4-printable coordinator brief summarizing climate-summary readiness, fleet health matrix (W1–W6), and the Monday technician dispatch checklist.
 - [`DECISIONS.md`](DECISIONS.md) — Engineering rationale, least-certain call, AI error audit, 500-station scaling plan, and hand solar-noon calculation.
 - [`ai_logs/`](ai_logs/) — Complete AI conversation audit logs.
 
