@@ -1,0 +1,27 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,temp_c,2025-03-08 10:40,2025-03-08 14:00,extreme alpine cold snap,keep,Minimum temperature -18.0 C at 2913 m matches regional lapse-rate expectation (-14.5 C from peers) during network-wide freeze.
+S01,wind_kmh,2025-03-14 18:00,2025-03-14 21:40,extreme high-wind weather event,keep,Peak wind 60.4 km/h at 2913 m shows coherent gust evolution (local pressure min 684.2 hPa vs 709.4 hPa median).
+S01,temp_c,2025-03-20 12:10,2025-03-20 13:10,extreme alpine cold snap,keep,Minimum temperature -16.1 C at 2913 m matches regional lapse-rate expectation (-13.3 C from peers) during network-wide freeze.
+S01,wind_kmh,2025-03-23 22:10,2025-03-24 19:10,extreme high-wind weather event,keep,Peak wind 57.8 km/h at 2913 m shows coherent gust evolution (local pressure min 712.7 hPa vs 709.4 hPa median).
+S01,temp_c,2025-04-03 05:00,2025-04-03 12:30,extreme alpine cold snap,keep,Minimum temperature -18.1 C at 2913 m matches regional lapse-rate expectation (-11.3 C from peers) during network-wide freeze.
+S01,temp_c,2025-04-04 12:00,2025-04-04 13:20,extreme alpine cold snap,keep,Minimum temperature -17.5 C at 2913 m matches regional lapse-rate expectation (-9.6 C from peers) during network-wide freeze.
+S01,temp_c,2025-04-05 11:40,2025-04-05 12:30,extreme alpine cold snap,keep,Minimum temperature -17.0 C at 2913 m matches regional lapse-rate expectation (-11.1 C from peers) during network-wide freeze.
+S01,temp_c,2025-04-06 05:50,2025-04-06 11:30,extreme alpine cold snap,keep,Minimum temperature -18.7 C at 2913 m matches regional lapse-rate expectation (-12.9 C from peers) during network-wide freeze.
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated barometer step offset,correct,Subtract +6.69 hPa from pressure_hpa; station pressure jumped from -0.43 hPa to +6.26 hPa relative to elevation-adjusted peers.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,sensor rail dropout spike,exclude,"Isolated impossible temperature reading (-40.0 C) jumping >15 C from adjacent 10-min intervals, characteristic of sensor rail fault."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,sensor rail dropout spike,exclude,"Isolated impossible temperature reading (85.0 C) jumping >15 C from adjacent 10-min intervals, characteristic of sensor rail fault."
+S03,wind_kmh,2025-03-17 20:30,2025-03-17 20:30,extreme high-wind weather event,keep,Peak wind 53.9 km/h at 1523 m shows coherent gust evolution (local pressure min 839.2 hPa vs 842.1 hPa median).
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck sensor flatline,exclude,Temperature locked at exactly 6.5 C for 481 consecutive intervals (80.2 h) across multiple diurnal cycles.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,sensor rail dropout spike,exclude,"Isolated impossible temperature reading (-40.0 C) jumping >15 C from adjacent 10-min intervals, characteristic of sensor rail fault."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,sensor rail dropout spike,exclude,"Isolated impossible temperature reading (85.0 C) jumping >15 C from adjacent 10-min intervals, characteristic of sensor rail fault."
+S04,rain_mm,2025-03-29 03:10,2025-04-02 16:30,clogged rain gauge and flush,exclude,Station logged 0.0 mm across 23.6 mm of peer-median storms before dumping 33.4 mm in dry weather at 2025-04-02 16:10..2025-04-02 16:30.
+S04,temp_c,2025-03-30 00:00,2025-04-11 23:50,daytime shield solar heating bias,exclude,"Daytime temperature rose +3.3 C above nighttime residual (max +10.0 C, r=0.80 with GHI vs -0.36 baseline), indicating impaired radiation shield ventilation/albedo."
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,station latitude/longitude mismatch,correct,"Correct stations.csv coordinates from (39.5700, -104.8957) to GPS median (39.7540, -104.8957), a 20.5 km offset across 983 NMEA fixes."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,waterlogged supersaturated RH sensor,exclude,RH climbed to 105% (>100% physical limit) for 84.2 h even while peers dried to 8%.
+S06,wind_kmh,2025-03-17 17:10,2025-03-17 17:10,extreme high-wind weather event,keep,Peak wind 53.6 km/h at 1891 m shows coherent gust evolution (local pressure min 805.2 hPa vs 805.6 hPa median).
+S06,wind_kmh,2025-03-19 02:10,2025-03-19 02:10,extreme high-wind weather event,keep,Peak wind 61.3 km/h at 1891 m shows coherent gust evolution (local pressure min 794.8 hPa vs 805.6 hPa median).
+S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock timezone/offset shift,correct,Add +360 minutes (+6.0 h) to logger timestamps; $GPRMC proves logger clock ran at -360 min vs UTC across 439 hourly fixes.
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,anemometer calibration factor mismatch,correct,"Multiply wind_kmh by 3.43x after 2025-03-26 15:40; station-to-peer OLS slope shifted from 0.99 to 0.29 (r=0.58), consistent with uncalibrated replacement anemometer."
+S08,wind_kmh,2025-03-14 22:00,2025-03-14 22:00,extreme high-wind weather event,keep,Peak wind 53.8 km/h at 1437 m shows coherent gust evolution (local pressure min 831.9 hPa vs 852.0 hPa median).
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing telemetry gap,exclude,214 consecutive 10-min intervals missing between 2025-03-16 13:50 and 2025-03-18 01:40 (comms/power outage).
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate day/timestamp block,exclude,Remove 144 duplicate rows for 2025-04-05 00:00..2025-04-05 23:50 re-appended out of chronological order at the end of the CSV.
