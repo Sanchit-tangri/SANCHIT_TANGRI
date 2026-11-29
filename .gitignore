@@ -1,0 +1,21 @@
+# Strictly exclude raw telemetry data packs and raw data files
+ridgeline_data_pack/
+*_data_pack*/
+*.nmea
+*.zip
+data/
+stations.csv
+maintenance_log.md
+
+# Ignore raw CSVs in subdirectories, but explicitly allow flags.csv at root
+*.csv
+!flags.csv
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
