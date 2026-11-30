@@ -1,6 +1,6 @@
 Sanchit Tangri
 sanchittangri@gmail.com
-[VIDEO_LINK_HERE]
+[https://www.youtube.com/watch?v=Whztq5KHme8]
 Run: python check_network.py ridgeline_data_pack
 
 # Ridgeline Weather Network — Telemetry Validation Pipeline
@@ -46,3 +46,6 @@ This writes `flags.csv` into the directory you run the command from, with column
 
 - Automated `wind_dir_deg` magnetic-declination or vane-orientation cross-checks across stations (beyond bounds/flatline screening).
 - Parsing unstructured prose inside `maintenance_log.md` directly inside the CLI (kept the checker purely telemetry- and NMEA-driven so it generalizes to unseen packs without relying on volunteer notes).
+
+
+the walkthrough video is a bit long than expected cause of going though the stations CSV files for cross checking.
